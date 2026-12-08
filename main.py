@@ -36,10 +36,14 @@ def main():
     #get currentUser Object
     current_user: CurrentUser = auth_api.get_current_user()
 
-    #warn if falied to login
 
     #get and/or define api_client
     api_client = auth_api.api_client
+
+    #warn if falied to login
+    if not current_user:
+        logging.warning('Failed to login to VRChat API')
+        return False
     #greeting success login
     print(f'Logged in as: {current_user.display_name}')
     logging.debug(f'Last login: {current_user.last_login}')
