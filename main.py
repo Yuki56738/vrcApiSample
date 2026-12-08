@@ -105,7 +105,7 @@ def main():
                 continue
 
 
-            friend_instance_statuses = f'instance: {instance_obj.display_name}, private: {instance_obj.private}, {instance_obj.type}'
+            friend_instance_statuses = f'instance: {instance_obj.display_name}, private: {instance_obj.private}, {instance_obj.type}, {instance_obj.user_count}/{instance_obj.capacity}'
             print(friend_instance_statuses)
             with open('friends-status.txt', 'a') as f:
                 f.write(friend_statuses + '\n')
